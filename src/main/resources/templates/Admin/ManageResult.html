@@ -38,15 +38,15 @@
                             <td>
                                 <span th:text="${result.totalScore} + ' / ' + ${result.totalMarks}">40 / 50</span>
                             </td>
-                            <td th:text="${#temporals.format(result.submittedAt, 'dd-MM-yyyy HH:mm')}">28-06-2025 14:45</td>
+                            <td th:text="${result.submittedAt != null ? #temporals.format(result.submittedAt, 'dd-MM-yyyy HH:mm') : 'N/A'}">28-06-2025 14:45</td>
                             <td>
                                 <div class="progress rounded-5" style="height: 15px; font-size: 8px;">
                                     <div class="progress-bar border p-1 rounded-5 text-dark" role="progressbar"
-                                         th:style="'width:' + (${result.totalScore} * 100 / ${result.totalMarks}) + '%'"
-                                         th:classappend="${(result.totalScore * 100 / result.totalMarks) >= 75 ? ' bg-success' : 
+                                         th:style="'width:' + (${result.totalMarks > 0 ? (result.totalScore * 100 / result.totalMarks) : 0}) + '%'"
+                                         th:classappend="${result.totalMarks > 0 ? ((result.totalScore * 100 / result.totalMarks) >= 75 ? ' bg-success' : 
                                                          (result.totalScore * 100 / result.totalMarks) >= 50 ? ' bg-warning text-dark' : 
-                                                                                                               ' bg-danger'}"
-                                         th:text="${T(java.lang.Math).round(result.totalScore * 100.0 / result.totalMarks)} + '%'">
+                                                                                                               ' bg-danger') : ' bg-danger'}"
+                                         th:text="${result.totalMarks > 0 ? T(java.lang.Math).round(result.totalScore * 100.0 / result.totalMarks) : 0} + '%'">
                                         80%
                                     </div>
                                 </div>
